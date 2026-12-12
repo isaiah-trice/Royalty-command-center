@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#17243a">
+<title>I O T B | Royalty Command Center</title>
+<style>
+:root{--navy:#17243a;--teal:#2b7a78;--bg:#f3f6f8;--ink:#1d2939;--muted:#667085;--line:#d9e0e7;--white:#fff;--gold:#d7a84b}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.45 system-ui,-apple-system,Segoe UI,sans-serif}
+header{background:var(--navy);color:white;padding:24px max(18px,calc((100% - 1050px)/2)) 20px}
+.brand{font-size:28px;font-weight:800;letter-spacing:.13em}.sub{color:#c5d2df;font-size:12px;letter-spacing:.13em;font-weight:700}
+.wrap{max-width:1050px;margin:auto;padding:18px}.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:18px}
+.stat{background:#293b52;border-radius:12px;padding:12px}.stat small{display:block;color:#c5d2df}.stat strong{font-size:23px}
+nav{display:flex;gap:7px;overflow:auto;padding:12px 0;position:sticky;top:0;background:var(--bg);z-index:2}
+nav button,.btn{border:0;border-radius:9px;padding:10px 14px;background:#e4eaef;color:var(--navy);font-weight:700;cursor:pointer;white-space:nowrap}
+nav button.active,.btn.primary{background:var(--teal);color:white}
+.panel{background:white;border:1px solid var(--line);border-radius:14px;padding:16px;margin:10px 0;box-shadow:0 2px 8px #17243a0a}
+h2{font-size:19px;margin:0 0 12px;color:var(--navy)}h3{font-size:15px;margin:0 0 5px}
+.muted,small{color:var(--muted)}.row{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+label{display:block;font-size:12px;font-weight:700;color:var(--muted);margin:8px 0 4px}
+input,select{width:100%;padding:11px;border:1px solid var(--line);border-radius:8px;font:inherit;background:white;color:var(--ink)}
+form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}form .wide{grid-column:1/-1}
+table{width:100%;border-collapse:collapse;font-size:13px}th,td{text-align:left;padding:10px 7px;border-bottom:1px solid var(--line);vertical-align:top}th{color:var(--muted);font-size:11px;text-transform:uppercase;letter-spacing:.04em}
+.pill{font-size:11px;font-weight:700;padding:4px 8px;border-radius:99px;background:#fff3d6;color:#855d0b}.pill.ok{background:#e5f4ed;color:#176b45}
+.actions{display:flex;gap:7px;flex-wrap:wrap}.btn.small{padding:6px 9px;font-size:12px}.btn.ghost{background:#edf1f4}.btn.danger{background:#fae8e8;color:#a12d2d}
+.hidden{display:none!important}.empty{padding:18px;text-align:center;color:var(--muted);background:#f7f9fa;border-radius:10px}
+footer{max-width:1050px;margin:auto;padding:8px 18px 28px;color:var(--muted);font-size:12px}
+@media(max-width:650px){.grid{grid-template-columns:1fr}form{grid-template-columns:1fr}.stats{gap:7px}.stat strong{font-size:19px}.wrap{padding:12px}header{padding:20px 16px}}
+</style></head>
+<body>
+<header><div class="brand">I O T B</div><div class="sub">ROYALTY COMMAND CENTER</div>
+<div class="stats">
+<div class="stat"><small>Recorded earnings</small><strong id="total">$0.00</strong></div>
+<div class="stat"><small>Received</small><strong id="received">$0.00</strong></div>
+<div class="stat"><small>Pending</small><strong id="pending">$0.00</strong></div>
+</div></header>
+<main class="wrap">
+<nav id="nav">
+<button class="active" data-tab="overview">Overview</button><button data-tab="accounts">Accounts</button><button data-tab="catalog">Catalog</button><button data-tab="payments">Payments</button><button data-tab="backup">Backup</button>
+</nav>
+<section id="overview" class="tab">
+<div class="panel"><h2>Collection setup</h2><div id="overviewAccounts"></div></div>
+<div class="panel"><h2>Catalog snapshot</h2><div class="row"><div><strong id="songCount">0</strong><div class="muted">titles in your catalog</div></div><button class="btn primary" data-goto="catalog">Manage catalog</button></div></div>
+<div class="panel"><h2>Recent royalty activity</h2><div id="recentPayments"></div></div>
+<p class="muted">Figures shown here are only the entries you record. They are not live balances from royalty organizations.</p>
+</section>
+<section id="accounts" class="tab hidden"><div class="panel"><h2>Collection accounts</h2><p class="muted">Track your setup. Mark an account complete only after confirming it directly with the organization.</p><div id="accountList"></div></div></section>
+<section id="catalog" class="tab hidden">
+<div class="panel"><h2>Add a release</h2><form id="songForm">
+<div class="wide"><label>Song / release title</label><input name="title" required placeholder="Track title"></div>
+<div><label>ISRC</label><input name="isrc" placeholder="e.g. QZWFK2378538"></div>
+<div><label>Release date</label><input name="releaseDate" placeholder="YYYY-MM-DD"></div>
+<div><label>Songwriter share (%)</label><input name="writerShare" type="number" min="0" max="100" value="100"></div>
+<div><label>Master ownership (%)</label><input name="masterShare" type="number" min="0" max="100" value="100"></div>
+<div><label>BMI status</label><select name="bmi"><option>Needs verification</option><option>Registered</option><option>Not applicable</option></select></div>
+<div><label>MLC status</label><select name="mlc"><option>Needs verification</option><option>Registered</option><option>Not applicable</option></select></div>
+<div class="wide"><label>Notes / collaborators</label><input name="notes" placeholder="Solo release, co-producer details, etc."></div>
+<div class="wide"><button class="btn primary" type="submit">Save release</button></div>
+</form></div>
+<div class="panel"><h2>Your music catalog</h2><div id="songList"></div></div>
+</section>
+<section id="payments" class="tab hidden">
+<div class="panel"><h2>Add royalty entry</h2><form id="paymentForm">
+<div><label>Royalty source</label><select name="source"><option>DistroKid</option><option>BMI</option><option>SoundExchange</option><option>The MLC</option><option>Other</option></select></div>
+<div><label>Royalty type</label><select name="type"><option>Master recording</option><option>Performance</option><option>Mechanical</option><option>Digital radio</option><option>Other</option></select></div>
+<div><label>Amount (USD)</label><input name="amount" type="number" min="0" step="0.01" required placeholder="0.00"></div>
+<div><label>Status</label><select name="status"><option>Received</option><option>Pending</option></select></div>
+<div><label>Statement period</label><input name="period" required placeholder="e.g. November 2026"></div>
+<div><label>Payment date</label><input name="date" type="date"></div>
+<div class="wide"><label>Song / notes</label><input name="notes" placeholder="Optional track title or statement note"></div>
+<div class="wide"><button class="btn primary" type="submit">Save royalty entry</button></div>
+</form></div>
+<div class="panel"><h2>Payment history</h2><div id="paymentList"></div></div>
+</section>
+<section id="backup" class="tab hidden"><div class="panel"><h2>Data backup & restore</h2><p>Your records are saved in this browser on this device. Export a backup regularly. Importing a backup replaces the current dashboard data.</p><div class="actions"><button class="btn primary" id="export">Download JSON backup</button><label class="btn ghost" style="margin:0">Restore backup<input id="import" type="file" accept=".json,application/json" hidden></label></div><p id="backupMsg" class="muted"></p></div><div class="panel"><h2>Important limitations</h2><ul><li>No live account connections yet.</li><li>No automatic royalty matching or claims.</li><li>Browser storage is local to this device/browser; it does not sync between devices.</li><li>Keep exported backups somewhere safe.</li></ul></div></section>
+</main><footer>I O T B · Private royalty records · Not affiliated with BMI, DistroKid, SoundExchange, or The MLC.</footer>
+<script>
+const KEY='iotbRoyaltyDashboard_v1';
+const defaultData={
+ accounts:[
+ {name:'BMI',detail:'Composition performance royalties',status:'Existing account — audit needed'},
+ {name:'SoundExchange',detail:'Eligible non-interactive digital recording royalties',status:'Not yet confirmed'},
+ {name:'The MLC',detail:'U.S. streaming mechanical royalties',status:'Not yet confirmed'},
+ {name:'DistroKid',detail:'Distribution and master recording payouts',status:'Existing account — audit needed'}
+ ],
+ songs:[
+ {id:'s1',title:'Sweet n Low',isrc:'QZWFK2378538',releaseDate:'',writerShare:100,masterShare:100,bmi:'Needs verification',mlc:'Needs verification',notes:'Solo-created release; user reports writing, producing, and owning the master.'},
+ ...['Water Crossings','Mouth Fool','SOLACE','Birds Eye View','Little Voices','Sonny Rothmiller'].map((title,i)=>({id:'starter'+i,title,isrc:'',releaseDate:'',writerShare:100,masterShare:100,bmi:'Needs verification',mlc:'Needs verification',notes:'Starter catalog entry — verify release status and credits.'}))
+ ],payments:[]
+};
+let data;
+try{data=JSON.parse(localStorage.getItem(KEY))||defaultData}catch(e){data=defaultData}
+function save(){localStorage.setItem(KEY,JSON.stringify(data));render()}
+function money(n){return new Intl.NumberFormat('en-US',{style:'currency',currency:'USD'}).format(n||0)}
+function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function switchTab(tab){document.querySelectorAll('.tab').forEach(x=>x.classList.toggle('hidden',x.id!==tab));document.querySelectorAll('nav button').forEach(x=>x.classList.toggle('active',x.dataset.tab===tab))}
+document.getElementById('nav').addEventListener('click',e=>{let b=e.target.closest('[data-tab]');if(b)switchTab(b.dataset.tab)});
+document.addEventListener('click',e=>{let b=e.target.closest('[data-goto]');if(b)switchTab(b.dataset.goto)});
+function statusClass(s){return s.startsWith('Complete')||s==='Registered'?'pill ok':'pill'}
+function render(){
+ let total=data.payments.reduce((a,p)=>a+Number(p.amount),0),rec=data.payments.filter(p=>p.status==='Received').reduce((a,p)=>a+Number(p.amount),0),pen=data.payments.filter(p=>p.status==='Pending').reduce((a,p)=>a+Number(p.amount),0);
+ document.getElementById('total').textContent=money(total);document.getElementById('received').textContent=money(rec);document.getElementById('pending').textContent=money(pen);
+ document.getElementById('songCount').textContent=data.songs.length;
+ const accountHTML=data.accounts.map((a,i)=>`<div class="row" style="padding:11px 0;border-bottom:1px solid #e5eaf0"><div><strong>${esc(a.name)}</strong><div class="muted">${esc(a.detail)}</div></div><span class="${statusClass(a.status)}">${esc(a.status)}</span></div>`).join('');
+ document.getElementById('overviewAccounts').innerHTML=accountHTML;
+ document.getElementById('accountList').innerHTML=data.accounts.map((a,i)=>`<div class="panel"><div class="row"><div><h3>${esc(a.name)}</h3><div class="muted">${esc(a.detail)}</div></div><span class="${statusClass(a.status)}">${esc(a.status)}</span></div><label>Setup status</label><select data-account="${i}">${['Not yet confirmed','Registration in progress','Existing account — audit needed','Complete — verified'].map(s=>`<option ${a.status===s?'selected':''}>${s}</option>`).join('')}</select></div>`).join('');
+ document.getElementById('songList').innerHTML=data.songs.length?`<div style="overflow:auto"><table><thead><tr><th>Release</th><th>ISRC</th><th>Writer / master</th><th>Registrations</th><th></th></tr></thead><tbody>${data.songs.map(s=>`<tr><td><strong>${esc(s.title)}</strong><br><small>${esc(s.releaseDate||'Release date not entered')}</small></td><td>${esc(s.isrc||'Not entered')}</td><td>${s.writerShare}% / ${s.masterShare}%</td><td><small>BMI: ${esc(s.bmi)}<br>MLC: ${esc(s.mlc)}</small></td><td><button class="btn small ghost" data-edit-song="${esc(s.id)}">Edit</button> <button class="btn small danger" data-delete-song="${esc(s.id)}">Delete</button></td></tr>`).join('')}</tbody></table></div>`:'<div class="empty">No releases yet.</div>';
+ const paymentHTML=data.payments.map(p=>`<tr><td>${esc(p.period)}</td><td>${esc(p.source)}<br><small>${esc(p.type)}</small></td><td>${esc(p.notes||'—')}</td><td>${money(p.amount)}</td><td><span class="${p.status==='Received'?'pill ok':'pill'}">${esc(p.status)}</span></td><td><button class="btn small danger" data-delete-payment="${esc(p.id)}">Delete</button></td></tr>`).join('');
+ document.getElementById('paymentList').innerHTML=data.payments.length?`<div style="overflow:auto"><table><thead><tr><th>Period</th><th>Source</th><th>Notes</th><th>Amount</th><th>Status</th><th></th></tr></thead><tbody>${paymentHTML}</tbody></table></div>`:'<div class="empty">No royalty entries yet. Add your first statement above.</div>';
+ document.getElementById('recentPayments').innerHTML=data.payments.length?data.payments.slice(-4).reverse().map(p=>`<div class="row" style="padding:8px 0"><div><strong>${esc(p.source)}</strong><div class="muted">${esc(p.period)} · ${esc(p.status)}</div></div><strong>${money(p.amount)}</strong></div>`).join(''):'<div class="empty">No entries recorded yet.</div>';
+}
+document.getElementById('songForm').addEventListener('submit',e=>{e.preventDefault();let f=new FormData(e.target);data.songs.push({id:crypto.randomUUID(),...Object.fromEntries(f)});e.target.reset();save()});
+document.getElementById('paymentForm').addEventListener('submit',e=>{e.preventDefault();let f=Object.fromEntries(new FormData(e.target));f.id=crypto.randomUUID();f.amount=Number(f.amount);data.payments.push(f);e.target.reset();save()});
+document.addEventListener('change',e=>{if(e.target.dataset.account!==undefined){data.accounts[Number(e.target.dataset.account)].status=e.target.value;save()}});
+document.addEventListener('click',e=>{
+ let del=e.target.closest('[data-delete-song]');if(del&&confirm('Delete this catalog entry?')){data.songs=data.songs.filter(s=>s.id!==del.dataset.deleteSong);save()}
+ let dp=e.target.closest('[data-delete-payment]');if(dp&&confirm('Delete this payment entry?')){data.payments=data.payments.filter(p=>p.id!==dp.dataset.deletePayment);save()}
+ let ed=e.target.closest('[data-edit-song]');if(ed){let s=data.songs.find(x=>x.id===ed.dataset.editSong);let title=prompt('Release title',s.title);if(title===null)return;let isrc=prompt('ISRC',s.isrc||'');if(isrc===null)return;s.title=title;s.isrc=isrc;save()}
+});
+document.getElementById('export').onclick=()=>{let blob=new Blob([JSON.stringify(data,null,2)],{type:'application/json'}),a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='IOTB-royalty-backup.json';a.click();URL.revokeObjectURL(a.href);document.getElementById('backupMsg').textContent='Backup downloaded.'};
+document.getElementById('import').onchange=async e=>{let file=e.target.files[0];if(!file)return;try{let x=JSON.parse(await file.text());if(!x.accounts||!x.songs||!x.payments)throw Error();if(confirm('Replace current dashboard data with this backup?')){data=x;save();document.getElementById('backupMsg').textContent='Backup restored.'}}catch(err){document.getElementById('backupMsg').textContent='That file could not be read as a valid dashboard backup.'}e.target.value=''};
+render();
+</script></body></html>
